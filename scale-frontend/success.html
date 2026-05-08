@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Scale Conference- Response</title>
+  <meta name="description" content="Your registration for Scale Conference 2026 is confirmed.">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Main + Register CSS -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/register.css" rel="stylesheet">
+</head>
+
+<body class="success-page">
+
+  <!-- Header -->
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">ScaleConference<span class="logo-accent">.</span></h1>
+      </a>
+      <!-- <a href="index.html" class="btn-back-home"><i class="bi bi-house me-1"></i> Back to Home</a> -->
+    </div>
+  </header>
+
+  <main>
+    <section class="success-section section">
+      <div class="container">
+
+        <!-- Success Banner -->
+        <div class="success-banner" id="success-banner">
+          <div class="success-icon-wrap">
+            <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+          </div>
+          <h1>You're Officially In!</h1>
+          <p id="success-greeting">Your seat at Scale Conference 2026 is confirmed.</p>
+          <div class="success-ref-badge">
+            <span>Reference: </span><strong id="success-ref">SCALE25-XXXXXXX</strong>
+          </div>
+          <p class="success-email-note">A confirmation email has been sent to <strong id="success-email">your email</strong>.</p>
+        </div>
+
+        <!-- Ticket Card (Downloadable) -->
+        <div class="ticket-download-wrapper" id="ticket-download-wrapper">
+          <div class="ticket-printable" id="ticket-printable">
+
+            <!-- Ticket Left Section -->
+            <div class="tp-left">
+              <div class="tp-logo">ScaleConference<span>.</span></div>
+              <div class="tp-event">Scale Conference 2026</div>
+              <div class="tp-attendee-label">ATTENDEE</div>
+              <div class="tp-attendee-name" id="tp-name">—</div>
+              <div class="tp-business" id="tp-business">—</div>
+
+              <div class="tp-details">
+                <div class="tp-detail">
+                  <div class="tp-detail-label">DATE</div>
+                  <div class="tp-detail-value">Thursday, July 17, 2026</div>
+                </div>
+                <div class="tp-detail">
+                  <div class="tp-detail-label">TIME</div>
+                  <div class="tp-detail-value">9:00 AM – 6:00 PM WAT</div>
+                </div>
+                <div class="tp-detail">
+                  <div class="tp-detail-label">VENUE</div>
+                  <div class="tp-detail-value">International Conference Centre, UI, Ibadan</div>
+                </div>
+                <div class="tp-detail">
+                  <div class="tp-detail-label">TICKET TYPE</div>
+                  <div class="tp-detail-value" id="tp-tier">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ticket Divider (perforated) -->
+            <div class="tp-divider">
+              <div class="tp-divider-circle top"></div>
+              <div class="tp-divider-line"></div>
+              <div class="tp-divider-circle bottom"></div>
+            </div>
+
+            <!-- Ticket Right (stub) -->
+            <div class="tp-right">
+              <div class="tp-stub-logo">ScaleConference<span>.</span></div>
+              <div class="tp-qr-area">
+                <!-- QR placeholder — in production generate real QR from ref -->
+                <!-- <div class="tp-qr-placeholder" id="tp-qr">
+                  <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+                    <rect x="0" y="0" width="30" height="30" rx="3" fill="currentColor"/>
+                    <rect x="5" y="5" width="20" height="20" rx="2" fill="white"/>
+                    <rect x="10" y="10" width="10" height="10" rx="1" fill="currentColor"/>
+                    <rect x="50" y="0" width="30" height="30" rx="3" fill="currentColor"/>
+                    <rect x="55" y="5" width="20" height="20" rx="2" fill="white"/>
+                    <rect x="60" y="10" width="10" height="10" rx="1" fill="currentColor"/>
+                    <rect x="0" y="50" width="30" height="30" rx="3" fill="currentColor"/>
+                    <rect x="5" y="55" width="20" height="20" rx="2" fill="white"/>
+                    <rect x="10" y="60" width="10" height="10" rx="1" fill="currentColor"/>
+                    <rect x="40" y="40" width="8" height="8" fill="currentColor"/>
+                    <rect x="52" y="40" width="8" height="8" fill="currentColor"/>
+                    <rect x="64" y="40" width="8" height="8" fill="currentColor"/>
+                    <rect x="40" y="52" width="8" height="8" fill="currentColor"/>
+                    <rect x="52" y="52" width="8" height="8" fill="currentColor"/>
+                    <rect x="64" y="64" width="8" height="8" fill="currentColor"/>
+                    <rect x="40" y="64" width="8" height="8" fill="currentColor"/>
+                  </svg>
+                </div> -->
+                <!-- <div class="tp-scan-note">Scan at entrance</div> -->
+              </div>
+              <div class="tp-ref" id="tp-ref">REF: —</div>
+              <div class="tp-tier-badge" id="tp-tier-badge">—</div>
+            </div>
+
+          </div>
+
+          <!-- Download Button -->
+          <div class="ticket-actions">
+            <button class="btn-download-ticket" onclick="downloadTicket()">
+              <i class="bi bi-download me-2"></i>Download My Ticket
+            </button>
+            <button class="btn-share-ticket" onclick="shareTicket()">
+              <i class="bi bi-share me-2"></i>Share
+            </button>
+          </div>
+        </div>
+
+        <!-- What's Next -->
+        <div class="whats-next">
+          <h2>What Happens Next?</h2>
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+              <div class="next-card">
+                <div class="next-icon"><i class="bi bi-envelope-check"></i></div>
+                <h4>Check Your Email</h4>
+                <p>A full confirmation with your ticket and event details has been sent to your inbox. Check your spam folder if you don't see it.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="next-card">
+                <div class="next-icon"><i class="bi bi-calendar-plus"></i></div>
+                <h4>Add to Calendar</h4>
+                <p>Save July 17 in your calendar and set a reminder. We'll also send you updates and pre-event materials closer to the date.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="next-card">
+                <div class="next-icon"><i class="bi bi-people"></i></div>
+                <h4>Join the Community</h4>
+                <p>Connect with other attendees before the event. Our pre-conference WhatsApp group link will be shared in your confirmation email.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invite a Friend CTA -->
+        <div class="invite-cta">
+          <div class="invite-cta-inner dark-background">
+            <h3>Know Someone Who Should Be There?</h3>
+            <p>Share Scale Conference with a fellow entrepreneur. Every seat matters — and the room gets better with the right people in it.</p>
+            <div class="invite-cta-buttons">
+              <a href="register.html" class="btn-invite">
+                <i class="bi bi-ticket-perforated-fill me-2"></i>Get Another Ticket
+              </a>
+              <a href="index.html" class="btn-invite-outline">
+                <i class="bi bi-house me-2"></i>Back to Home
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="reg-footer">
+    <div class="container">
+      <div class="reg-footer-inner">
+        <span class="sitename">ScaleConference<span class="logo-accent">.</span></span>
+        <span>© 2026 Scale Conference. All Rights Reserved.</span>
+        <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- html2canvas for ticket download -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/404-handler.js"></script>
+
+  <script>
+    const API_BASE = 'http://localhost:8000'; // Change to production URL when deploying
+
+    // ─── Loading state helpers ────────────────
+    function showLoading() {
+      document.getElementById('success-banner').innerHTML = `
+        <div style="padding:60px 0;text-align:center;">
+          <div style="width:52px;height:52px;border:4px solid #f3f4f6;border-top-color:#ff6b1a;
+                      border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 20px;"></div>
+          <p style="color:#6b7280;font-size:1rem;">Verifying your payment...</p>
+        </div>
+        <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+      `;
+      document.getElementById('ticket-download-wrapper').style.display = 'none';
+    }
+
+    function showError(message) {
+      document.getElementById('success-banner').innerHTML = `
+        <div style="text-align:center;padding:40px 0;">
+          <div style="width:64px;height:64px;background:#fee2e2;border-radius:50%;
+                      display:flex;align-items:center;justify-content:center;
+                      margin:0 auto 18px;font-size:1.8rem;">⚠️</div>
+          <h2 style="color:#111;margin-bottom:10px;">Payment Verification Issue</h2>
+          <p style="color:#6b7280;max-width:480px;margin:0 auto 20px;line-height:1.6;">${message}</p>
+          <a href="register.html" style="display:inline-block;background:#ff6b1a;color:#fff;
+             font-weight:700;padding:12px 28px;border-radius:50px;text-decoration:none;">
+            Try Again
+          </a>
+          <p style="margin-top:14px;font-size:0.82rem;color:#9ca3af;">
+            Already paid? Email us at <a href="mailto:hello@scaleconference.com" style="color:#ff6b1a;">hello@scaleconference.com</a>
+            with your payment reference.
+          </p>
+        </div>
+      `;
+      document.getElementById('ticket-download-wrapper').style.display = 'none';
+    }
+
+    // ─── Populate ticket display ──────────────
+    function populateTicket(data) {
+      // Normalise field names from backend
+      const fullName  = data.full_name || data.attendee_name || '';
+      const firstName = data.first_name || fullName.split(' ')[0] || 'there';
+      const ref       = data.payment_reference || data.reference || '';
+      const tier      = data.ticket_tier || '';
+      const business  = data.business_name || '';
+      const email     = data.email || '';
+
+      // Banner (elements may have been rebuilt by buildSuccessBannerHTML)
+      const greetEl = document.getElementById('success-greeting');
+      const refEl   = document.getElementById('success-ref');
+      const emailEl = document.getElementById('success-email');
+      if (greetEl) greetEl.textContent = 'Your seat at Scale Conference 2026 is confirmed, ' + firstName + '.';
+      if (refEl)   refEl.textContent   = ref;
+      if (emailEl) emailEl.textContent = email;
+
+      // Ticket card
+      document.getElementById('tp-name').textContent       = fullName;
+      document.getElementById('tp-business').textContent   = business;
+      document.getElementById('tp-tier').textContent       = tier + ' Ticket';
+      document.getElementById('tp-ref').textContent        = 'REF: ' + ref;
+      document.getElementById('tp-tier-badge').textContent = tier.toUpperCase();
+
+      // Tier colour
+      const tierColors = { Standard: '#ff6b1a', Premium: '#7b2fff', Virtual: '#22c55e' };
+      const col = tierColors[data.ticket_tier] || '#ff6b1a';
+      const badge = document.getElementById('tp-tier-badge');
+      badge.style.background = col + '22';
+      badge.style.color      = col;
+      badge.style.border     = `1px solid ${col}55`;
+
+      document.getElementById('ticket-download-wrapper').style.display = 'block';
+    }
+
+    // ─── Main: verify payment on page load ────
+    async function initSuccessPage() {
+      showLoading();
+
+      const params = new URLSearchParams(window.location.search);
+
+      // Path A: came back from Paystack redirect with ?reference=...
+      const reference = params.get('reference') || params.get('trxref');
+
+      // Path B: came from email link with ?token=...
+      const token = params.get('token');
+
+      try {
+        if (reference) {
+          // Verify payment with backend
+          const res = await fetch(`${API_BASE}/payment/verify/${reference}`);
+          const data = await res.json();
+
+          if (!res.ok || data.status !== 'paid') {
+            showError(data.detail || data.message || 'Payment could not be confirmed. Please contact support.');
+            return;
+          }
+
+          // Payment confirmed — use ticket_token directly (preferred) or extract from URL
+          const token = data.ticket_token
+            || (data.ticket_url && (data.ticket_url.match(/[?&]token=([^&]+)/) || [])[1]);
+
+          if (token) {
+            await loadTicketByToken(token);
+            return;
+          }
+
+          // Fallback: show basic info only if no token available
+          document.getElementById('success-banner').innerHTML = buildSuccessBannerHTML(
+            (data.attendee_name || '').split(' ')[0] || 'there',
+            reference,
+            ''
+          );
+          document.getElementById('ticket-download-wrapper').style.display = 'none';
+
+        } else if (token) {
+          // Came from email link — load ticket directly
+          await loadTicketByToken(token);
+
+        } else {
+          showError('No payment reference found. If you just completed a payment, please wait a moment and refresh this page.');
+        }
+
+      } catch (err) {
+        console.error('Success page error:', err);
+        showError('Network error while verifying your payment. Please refresh the page or contact support.');
+      }
+    }
+
+    async function loadTicketByToken(token) {
+      const res = await fetch(`${API_BASE}/register/ticket/${token}`);
+      const data = await res.json();
+
+      if (!res.ok) {
+        showError(data.detail || 'Could not load your ticket. Please contact support.');
+        return;
+      }
+
+      // Restore success banner HTML structure first
+      document.getElementById('success-banner').innerHTML = buildSuccessBannerHTML(
+        data.first_name,
+        data.payment_reference,
+        data.email
+      );
+
+      populateTicket(data);
+    }
+
+    function buildSuccessBannerHTML(firstName, ref, email) {
+      return `
+        <div class="success-icon-wrap">
+          <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+        </div>
+        <h1>You're Officially In!</h1>
+        <p id="success-greeting">Your seat at Scale Conference 2026 is confirmed, ${firstName}.</p>
+        <div class="success-ref-badge">
+          <span>Reference: </span><strong id="success-ref">${ref}</strong>
+        </div>
+        <p class="success-email-note">A confirmation email has been sent to <strong id="success-email">${email}</strong>.</p>
+      `;
+    }
+
+    // ─── Download Ticket ──────────────────────
+    function downloadTicket() {
+      const btn = document.querySelector('.btn-download-ticket');
+      btn.innerHTML = '<span class="pay-spinner"></span> Generating...';
+      btn.disabled = true;
+
+      html2canvas(document.getElementById('ticket-printable'), {
+        scale: 3,
+        useCORS: true,
+        backgroundColor: null,
+        logging: false,
+      }).then(canvas => {
+        const tier = document.getElementById('tp-tier-badge').textContent;
+        const link = document.createElement('a');
+        link.download = `Scale-Conference-2026-Ticket-${tier}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        btn.innerHTML = '<i class="bi bi-download me-2"></i>Download My Ticket';
+        btn.disabled = false;
+      }).catch(() => {
+        window.print();
+        btn.innerHTML = '<i class="bi bi-download me-2"></i>Download My Ticket';
+        btn.disabled = false;
+      });
+    }
+
+    // ─── Share ────────────────────────────────
+    function shareTicket() {
+      const shareData = {
+        title: 'Scale Conference 2026',
+        text:  "I just saved my seat at Scale Conference 2026! July 17 at ICC, UI, Ibadan. Join me!",
+        url:   'https://scaleconference.com/register.html'
+      };
+      if (navigator.share) {
+        navigator.share(shareData);
+      } else {
+        navigator.clipboard.writeText(shareData.url).then(() => alert('Link copied to clipboard!'));
+      }
+    }
+
+    // ─── Init ─────────────────────────────────
+    initSuccessPage();
+  </script>
+  
+
+</body>
+</html>

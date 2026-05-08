@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScaleConference- Coming soon</title>
+  <meta name="description" content="We're building something that will scale your business. Scale Conference 2026 — July 17, Ibadan.">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:  #ff6b1a;
+      --purple:  #7b2fff;
+      --dark:    #0d0014;
+      --darker:  #07000d;
+      --text:    rgba(255,255,255,0.85);
+      --muted:   rgba(255,255,255,0.45);
+      --font-h:  'Playfair Display', Georgia, serif;
+      --font-b:  'DM Sans', sans-serif;
+      --font-n:  'Montserrat', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--dark);
+      color: var(--text);
+      font-family: var(--font-b);
+      overflow-x: hidden;
+    }
+
+    /* ── Background ── */
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 20%, rgba(123,47,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,107,26,0.10) 0%, transparent 60%),
+        linear-gradient(160deg, #0d0014 0%, #100020 50%, #0d0014 100%);
+    }
+
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* ── Logo ── */
+    .cs-logo {
+      font-family: var(--font-h);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 48px;
+      letter-spacing: -0.5px;
+    }
+    .cs-logo span { color: var(--accent); }
+
+    /* ── Animation Canvas ── */
+    .animation-wrap {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto 48px;
+      position: relative;
+    }
+
+    #cs-canvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+
+    /* ── Tag ── */
+    .cs-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,107,26,0.12);
+      border: 1px solid rgba(255,107,26,0.3);
+      color: var(--accent);
+      font-family: var(--font-n);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      animation: pulse-border 2.5s infinite;
+    }
+
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,26,0.3); }
+      50%       { box-shadow: 0 0 0 8px rgba(255,107,26,0); }
+    }
+
+    /* ── Headline ── */
+    .cs-headline {
+      font-family: var(--font-h);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 20px;
+      max-width: 680px;
+    }
+
+    .cs-headline .accent { color: var(--accent); }
+
+    .cs-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+
+    /* ── Countdown ── */
+    .countdown-wrap {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .cd-block {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 20px 24px;
+      min-width: 88px;
+      transition: border-color 0.3s;
+    }
+
+    .cd-block:hover { border-color: rgba(255,107,26,0.4); }
+
+    .cd-number {
+      font-family: var(--font-h);
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cd-label {
+      font-family: var(--font-n);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Email capture ── */
+    .notify-form {
+      display: flex;
+      gap: 10px;
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .notify-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 20px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-family: var(--font-b);
+      font-size: 0.93rem;
+      transition: all 0.3s;
+    }
+
+    .notify-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255,107,26,0.07);
+    }
+
+    .notify-input::placeholder { color: var(--muted); }
+
+    .notify-btn {
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #ff8c42);
+      color: #fff;
+      font-family: var(--font-n);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(255,107,26,0.4);
+      white-space: nowrap;
+    }
+
+    .notify-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255,107,26,0.55);
+    }
+
+    .notify-success {
+      display: none;
+      color: #22c55e;
+      font-size: 0.9rem;
+      margin-top: -28px;
+      margin-bottom: 16px;
+    }
+
+    /* ── Event pills ── */
+    .event-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .e-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+      font-family: var(--font-n);
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 50px;
+    }
+
+    .e-pill i { color: var(--accent); }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-family: var(--font-n);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    /* ── Floating particles ── */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float-up linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes float-up {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    @media (max-width: 576px) {
+      .cd-block { padding: 14px 16px; min-width: 70px; }
+      .cd-number { font-size: 2rem; }
+      #cs-canvas { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Floating particles -->
+  <div id="particles"></div>
+
+  <div class="page">
+
+    <div class="cs-logo">ScaleConference<span>.</span></div>
+
+    <!-- Animation canvas -->
+    <div class="animation-wrap">
+      <canvas id="cs-canvas"></canvas>
+    </div>
+
+    <div class="cs-tag">
+      <i class="bi bi-hammer"></i> Under Construction
+    </div>
+
+    <h1 class="cs-headline">
+      We're Building Something That Will<br>
+      <span class="accent">Scale Your Business</span>
+    </h1>
+
+    <p class="cs-sub">
+      Our team is working hard behind the scenes. This page will be ready
+      before Scale Conference 2026 — the biggest gathering of ambitious
+      entrepreneurs in Nigeria.
+    </p>
+
+    <!-- Countdown -->
+    <div class="countdown-wrap">
+      <div class="cd-block">
+        <div class="cd-number" id="cd-days">00</div>
+        <div class="cd-label">Days</div>
+      </div>
+      <div class="cd-block">
+        <div class="cd-number" id="cd-hours">00</div>
+        <div class="cd-label">Hours</div>
+      </div>
+      <div class="cd-block">
+        <div class="cd-number" id="cd-mins">00</div>
+        <div class="cd-label">Minutes</div>
+      </div>
+      <div class="cd-block">
+        <div class="cd-number" id="cd-secs">00</div>
+        <div class="cd-label">Seconds</div>
+      </div>
+    </div>
+
+    <!-- Email capture -->
+    <div class="notify-form">
+      <input type="email" class="notify-input" id="notify-email"
+             placeholder="Enter your email to be notified">
+      <button class="notify-btn" onclick="submitNotify()">
+        <i class="bi bi-bell me-1"></i> Notify Me
+      </button>
+    </div>
+    <div class="notify-success" id="notify-success">
+      <i class="bi bi-check-circle-fill me-1"></i>
+      You're on the list! We'll notify you when it's ready.
+    </div>
+
+    <!-- Event details -->
+    <div class="event-pills">
+      <div class="e-pill"><i class="bi bi-calendar-event"></i> July 17, 2026</div>
+      <div class="e-pill"><i class="bi bi-geo-alt-fill"></i> ICC, UI, Ibadan</div>
+      <div class="e-pill"><i class="bi bi-clock"></i> 9:00 AM – 6:00 PM WAT</div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="bi bi-arrow-left"></i> Back to Main Site
+    </a>
+
+  </div>
+
+  <script>
+    // ── Countdown ────────────────────────────────────────────────
+    const TARGET = new Date('2026-07-17T09:00:00+01:00'); // WAT = UTC+1
+
+    function updateCountdown() {
+      const now  = new Date();
+      const diff = TARGET - now;
+
+      if (diff <= 0) {
+        document.querySelector('.countdown-wrap').innerHTML =
+          '<div class="e-pill" style="font-size:1.1rem;padding:16px 28px;"><i class="bi bi-stars me-2"></i>The conference is happening NOW!</div>';
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+      document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ── Notify submit ────────────────────────────────────────────
+    function submitNotify() {
+      const email = document.getElementById('notify-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('notify-email').style.borderColor = '#ef4444';
+        return;
+      }
+      document.getElementById('notify-email').style.borderColor = '';
+      document.querySelector('.notify-form').style.display = 'none';
+      document.getElementById('notify-success').style.display = 'block';
+      // POST to backend when ready: fetch('/notify', {method:'POST', body: JSON.stringify({email})})
+    }
+
+    // ── Floating Particles ───────────────────────────────────────
+    const container = document.getElementById('particles');
+    const colors = ['rgba(255,107,26,0.4)', 'rgba(123,47,255,0.4)', 'rgba(255,255,255,0.15)'];
+
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 2;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random() * 100}vw;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration:${8 + Math.random() * 12}s;
+        animation-delay:${Math.random() * 10}s;
+      `;
+      container.appendChild(p);
+    }
+
+    // ── Construction Scene + Skater Animation ────────────────────
+    const canvas = document.getElementById('cs-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, frame = 0, animId;
+
+    // ── Colours ───────────────────────────────────────────────────
+    const C = {
+      orange:  '#ff6b1a',
+      blue:    '#1e3a8a',
+      blueLt:  '#2563eb',
+      purple:  '#7b2fff',
+      skin:    '#f5c5a3',
+      hair:    '#1a0f08',
+      suit:    '#1e3a8a',
+      plank:   '#b45309',
+      plankLt: '#d97706',
+      bolt:    '#fbbf24',
+      white:   '#ffffff',
+    };
+
+    // ── Helpers ───────────────────────────────────────────────────
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeOut(t)    { return 1 - Math.pow(1 - t, 3); }
+    function easeInOut(t)  { return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+    function clamp(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
+
+    // ── Scene geometry (recalculated on resize) ───────────────────
+    let scene = {};
+
+    function buildScene() {
+      // Platform: a rising ramp from left to right
+      // Left edge sits near bottom of canvas, right edge ~40% up
+      const padL  = W * 0.04;
+      const padR  = W * 0.04;
+      const yLeft  = H * 0.82;   // platform left-end Y
+      const yRight = H * 0.30;   // platform right-end Y (the high end skater rides to)
+      const thick  = clamp(H * 0.06, 6, 14); // platform thickness
+
+      // Workers spread along the underside of the platform
+      // We'll place 4 workers at evenly spaced X positions
+      const nWorkers = 4;
+      const workers  = [];
+      for (let i = 0; i < nWorkers; i++) {
+        const t   = (i + 0.5) / nWorkers;
+        const x   = padL + t * (W - padL - padR);
+        const y   = lerp(yLeft, yRight, t);   // point on platform surface
+        workers.push({
+          x, platformY: y, thick,
+          tool: ['hammer','wrench','plank','bolt'][i],
+          phase: i * (Math.PI * 0.5),   // stagger animation phase
+          armAngle: 0,
+          armDir: (i % 2 === 0) ? 1 : -1,
+          sparkTimer: Math.random() * 60,
+          sparks: [],
+        });
+      }
+
+      scene = { padL, padR, yLeft, yRight, thick, workers,
+                platformLen: W - padL - padR };
+    }
+
+    function resize() {
+      const dpr  = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width  = rect.width  * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      W = rect.width;
+      H = rect.height;
+      buildScene();
+      initSkater();
+    }
+
+    // ── Skater state ──────────────────────────────────────────────
+    let sk = {};
+    function initSkater() {
+      sk = {
+        x:        scene.padL - W * 0.08,   // starts off-canvas left
+        legAngle: 0, legDir: 1,
+        trail:    [],
+        wobble:   0,
+        done:     false,
+      };
+    }
+
+    // ── Drawing helpers ───────────────────────────────────────────
+
+    // Stick-figure businessman at (0,0), scaled by s
+    // role: 'skater' | 'worker'
+    // toolType: 'hammer'|'wrench'|'plank'|'bolt'
+    // armAngle: extra angle for tool-arm
+    function drawBizMan(s, role, toolType, armAngle, legSwing) {
+      ctx.save();
+      ctx.lineCap  = 'round';
+      ctx.lineJoin = 'round';
+
+      const isMobile = W < 420;
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(0, -s * 2.4, s * 0.75, 0, Math.PI * 2);
+      ctx.fillStyle = C.skin;
+      ctx.fill();
+      // Hair
+      ctx.beginPath();
+      ctx.arc(0, -s * 2.4, s * 0.75, Math.PI * 1.1, Math.PI * 1.9, false);
+      ctx.fillStyle = C.hair;
+      ctx.fill();
+      // Hard-hat for workers
+      if (role === 'worker') {
+        ctx.beginPath();
+        ctx.ellipse(0, -s * 2.95, s * 0.9, s * 0.38, 0, Math.PI, 0, true);
+        ctx.fillStyle = C.orange;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.rect(-s * 1.0, -s * 3.1, s * 2.0, s * 0.22);
+        ctx.fillStyle = C.orange;
+        ctx.fill();
+      }
+
+      // Torso
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 1.6);
+      ctx.lineTo(0,  s * 0.6);
+      ctx.strokeStyle = C.suit;
+      ctx.lineWidth   = s * 0.52;
+      ctx.stroke();
+
+      // Legs with swing
+      const lg = legSwing || 0;
+      ctx.lineWidth = s * 0.44;
+      ctx.strokeStyle = C.suit;
+      // front leg
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.6);
+      ctx.lineTo(s * 0.6 + lg * s * 0.5, s * 1.9);
+      ctx.stroke();
+      // back leg
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.6);
+      ctx.lineTo(-s * 0.5 - lg * s * 0.4, s * 1.9);
+      ctx.stroke();
+
+      // Arms
+      ctx.lineWidth = s * 0.4;
+
+      if (role === 'skater') {
+        // Balance arms
+        ctx.strokeStyle = C.suit;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.8);
+        ctx.lineTo(s * 1.4,  -s * 0.2 + lg * s * 0.2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.8);
+        ctx.lineTo(-s * 1.2, s * 0.1);
+        ctx.stroke();
+        // Briefcase in back hand
+        ctx.save();
+        ctx.translate(-s * 1.2, s * 0.1);
+        ctx.fillStyle   = C.orange;
+        ctx.strokeStyle = '#e55a0a';
+        ctx.lineWidth   = 0.8;
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.5, -s * 0.38, s * 1.0, s * 0.75, 2);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, -s * 0.38, s * 0.22, Math.PI, 0);
+        ctx.strokeStyle = '#e55a0a';
+        ctx.lineWidth   = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        // Tool arm raised, other arm bracing
+        ctx.strokeStyle = C.suit;
+        const ta = armAngle;
+        // Tool arm
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.8);
+        ctx.lineTo(s * Math.cos(ta) * 1.3, -s * 0.8 + s * Math.sin(ta) * 1.3);
+        ctx.stroke();
+        // Brace arm
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.8);
+        ctx.lineTo(-s * 1.1, -s * 0.1);
+        ctx.stroke();
+
+        // Draw tool at end of tool arm
+        const tx = s * Math.cos(ta) * 1.3;
+        const ty = -s * 0.8 + s * Math.sin(ta) * 1.3;
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(ta + Math.PI * 0.3);
+        drawTool(s, toolType);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function drawTool(s, type) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      if (type === 'hammer') {
+        // Handle
+        ctx.strokeStyle = C.plankLt;
+        ctx.lineWidth   = s * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, s * 1.4);
+        ctx.stroke();
+        // Head
+        ctx.fillStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.45, -s * 0.55, s * 0.9, s * 0.52, 3);
+        ctx.fill();
+      } else if (type === 'wrench') {
+        ctx.strokeStyle = '#9ca3af';
+        ctx.lineWidth   = s * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, s * 1.2);
+        ctx.stroke();
+        ctx.lineWidth = s * 0.45;
+        ctx.beginPath();
+        ctx.arc(0, s * 1.4, s * 0.4, 0, Math.PI * 1.5);
+        ctx.stroke();
+      } else if (type === 'plank') {
+        ctx.fillStyle   = C.plank;
+        ctx.strokeStyle = C.plankLt;
+        ctx.lineWidth   = 0.8;
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.18, -s * 0.2, s * 0.36, s * 2.0, 2);
+        ctx.fill(); ctx.stroke();
+        // Wood grain lines
+        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+        ctx.lineWidth   = 0.6;
+        [-s*0.4, s*0.5, s*1.1].forEach(gy => {
+          ctx.beginPath();
+          ctx.moveTo(-s*0.18, gy); ctx.lineTo(s*0.18, gy); ctx.stroke();
+        });
+      } else if (type === 'bolt') {
+        // Holding a bolt/rivet up
+        ctx.fillStyle = C.bolt;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth   = 0.8;
+        ctx.stroke();
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath();
+        ctx.roundRect(-s*0.22, 0, s*0.44, s*0.9, 1);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ── Draw the platform (rising ramp + planks) ──────────────────
+    function drawPlatform(revealPct) {
+      const { padL, padR, yLeft, yRight, thick } = scene;
+      const xL = padL;
+      const xR = W - padR;
+      // Only reveal as much platform as built so far
+      const xBuildEnd = lerp(xL, xR, clamp(revealPct * 1.4, 0, 1));
+
+      ctx.save();
+      ctx.lineCap  = 'round';
+      ctx.lineJoin = 'round';
+
+      // Shadow / glow under platform
+      ctx.shadowBlur  = 20;
+      ctx.shadowColor = 'rgba(37,99,235,0.35)';
+
+      // Platform surface gradient (blue top face)
+      const grad = ctx.createLinearGradient(xL, 0, xR, 0);
+      grad.addColorStop(0, C.blue);
+      grad.addColorStop(1, C.blueLt);
+
+      // Top face (parallelogram)
+      ctx.beginPath();
+      ctx.moveTo(xL, yLeft);
+      ctx.lineTo(xBuildEnd, lerp(yLeft, yRight, (xBuildEnd - xL) / (xR - xL)));
+      ctx.lineTo(xBuildEnd, lerp(yLeft, yRight, (xBuildEnd - xL) / (xR - xL)) + thick);
+      ctx.lineTo(xL, yLeft + thick);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+
+      // Bottom edge darker
+      ctx.strokeStyle = 'rgba(0,0,0,0.4)';
+      ctx.lineWidth   = 1;
+      ctx.beginPath();
+      ctx.moveTo(xL, yLeft + thick);
+      ctx.lineTo(xBuildEnd, lerp(yLeft, yRight, (xBuildEnd - xL) / (xR - xL)) + thick);
+      ctx.stroke();
+
+      // Plank dividers along the top face
+      const nPlanks = 12;
+      for (let i = 0; i <= nPlanks; i++) {
+        const t  = i / nPlanks;
+        const px = lerp(xL, xBuildEnd, t);
+        const py = lerp(yLeft, lerp(yLeft, yRight, (xBuildEnd - xL) / (xR - xL)), t);
+        if (px > xBuildEnd + 1) break;
+        ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+        ctx.lineWidth   = 1;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, py + thick);
+        ctx.stroke();
+      }
+
+      // Bright highlight stripe on top edge
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth   = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(xL + 2, yLeft + 1.5);
+      ctx.lineTo(xBuildEnd - 2, lerp(yLeft, yRight, (xBuildEnd - xL) / (xR - xL)) + 1.5);
+      ctx.stroke();
+
+      // Left anchor post
+      ctx.fillStyle   = C.blue;
+      ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+      ctx.lineWidth   = 1;
+      ctx.beginPath();
+      ctx.roundRect(xL - 5, yLeft + thick, 10, H - yLeft - thick, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // ── Draw support scaffolding legs below the platform ─────────
+    function drawScaffolding(revealPct) {
+      const { padL, padR, yLeft, yRight, thick } = scene;
+      const xL = padL;
+      const xR = W - padR;
+      const nLegs = 5;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(37,99,235,0.4)';
+      ctx.lineWidth   = clamp(W * 0.006, 1, 3);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < nLegs; i++) {
+        const t   = (i + 0.5) / nLegs;
+        const reveal = clamp((revealPct * 1.5 - t * 0.6), 0, 1);
+        if (reveal <= 0) continue;
+        const px  = lerp(xL, xR, t);
+        const py  = lerp(yLeft, yRight, t) + thick;
+        const legH = (H - py) * reveal;
+        ctx.globalAlpha = 0.5 * reveal;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, py + legH);
+        ctx.stroke();
+        // Cross-brace
+        if (i < nLegs - 1) {
+          const px2 = lerp(xL, xR, (i + 1.5) / nLegs);
+          const py2 = lerp(yLeft, yRight, (i + 1.5) / nLegs) + thick;
+          ctx.beginPath();
+          ctx.moveTo(px, py + legH * 0.5);
+          ctx.lineTo(px2, py2 + legH * 0.5);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // ── Draw sparks / impact effects ──────────────────────────────
+    function updateAndDrawSparks(w, s) {
+      w.sparkTimer--;
+      if (w.sparkTimer <= 0) {
+        w.sparkTimer = 30 + Math.random() * 40;
+        for (let k = 0; k < 5; k++) {
+          w.sparks.push({
+            x: w.x, y: w.platformY,
+            vx: (Math.random() - 0.5) * s * 1.2,
+            vy: -Math.random() * s * 1.5,
+            life: 1, color: [C.orange, C.bolt, C.white][Math.floor(Math.random()*3)],
+          });
+        }
+      }
+      w.sparks = w.sparks.filter(sp => sp.life > 0);
+      w.sparks.forEach(sp => {
+        sp.x  += sp.vx;
+        sp.y  += sp.vy;
+        sp.vy += 0.4;
+        sp.life -= 0.06;
+        ctx.save();
+        ctx.globalAlpha = sp.life;
+        ctx.fillStyle   = sp.color;
+        ctx.shadowBlur  = 6;
+        ctx.shadowColor = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // ── Draw each construction worker ────────────────────────────
+    function drawWorkers(revealPct) {
+      const s = clamp(W * 0.022, 6, 13); // figure scale
+      scene.workers.forEach((w, idx) => {
+        const workerReveal = clamp((revealPct * 1.5 - idx * 0.18), 0, 1);
+        if (workerReveal <= 0) return;
+
+        // Animate tool-arm
+        w.armAngle += 0.055 * w.armDir;
+        if (w.armAngle > 0.7 || w.armAngle < -1.4) w.armDir *= -1;
+
+        ctx.save();
+        ctx.globalAlpha = workerReveal;
+
+        // Worker hangs below the platform — draw at (w.x, w.platformY + offset)
+        const workerY = w.platformY + s * 0.5 + clamp(H * 0.04, 4, 16);
+        ctx.translate(w.x, workerY);
+
+        // Flip alternate workers to face inward
+        if (idx % 2 === 1) ctx.scale(-1, 1);
+
+        const legSwing = Math.sin(frame * 0.08 + w.phase) * 0.15;
+        drawBizMan(s, 'worker', w.tool, -Math.PI * 0.5 + w.armAngle, legSwing);
+
+        ctx.restore();
+        ctx.globalAlpha = workerReveal;
+        updateAndDrawSparks(w, s);
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    // ── Draw the skater ───────────────────────────────────────────
+    function drawSkater(x, platformY) {
+      const s = clamp(W * 0.024, 7, 14);
+
+      // Motion trail
+      sk.trail.push({ x, y: platformY });
+      if (sk.trail.length > 16) sk.trail.shift();
+      if (sk.trail.length > 1) {
+        ctx.save();
+        for (let i = 1; i < sk.trail.length; i++) {
+          const a = (i / sk.trail.length) * 0.3;
+          ctx.beginPath();
+          ctx.moveTo(sk.trail[i-1].x, sk.trail[i-1].y);
+          ctx.lineTo(sk.trail[i].x,   sk.trail[i].y);
+          ctx.strokeStyle = `rgba(255,107,26,${a})`;
+          ctx.lineWidth   = 2;
+          ctx.lineCap     = 'round';
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Skateboard sits on the platform surface
+      const boardY = platformY - s * 0.22;
+      sk.legAngle += 0.055 * sk.legDir;
+      if (Math.abs(sk.legAngle) > 0.35) sk.legDir *= -1;
+
+      ctx.save();
+      ctx.translate(x, boardY);
+
+      // Slight forward lean
+      ctx.rotate(0.08);
+
+      // Glow on skater
+      ctx.shadowBlur  = 18;
+      ctx.shadowColor = C.orange;
+
+      // Skateboard
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle   = C.orange;
+      ctx.beginPath();
+      ctx.roundRect(-s * 1.15, 0, s * 2.3, s * 0.36, 3);
+      ctx.fill();
+      // Wheels
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      [-s * 0.65, s * 0.65].forEach(wx => {
+        ctx.beginPath();
+        ctx.arc(wx, s * 0.52, s * 0.27, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // Figure (standing on board, head up)
+      ctx.translate(0, -s * 0.1);
+      drawBizMan(s, 'skater', null, 0, sk.legAngle);
+
+      ctx.restore();
+    }
+
+    // ── Progress indicator sparks from platform tip ───────────────
+    let tipSparks = [];
+    function drawTipGlow(tipX, tipY, revealPct) {
+      if (revealPct < 0.15) return;
+      // Pulsing orange glow at the build frontier
+      const pulse = 0.6 + 0.4 * Math.sin(frame * 0.15);
+      ctx.save();
+      ctx.shadowBlur  = 24 * pulse;
+      ctx.shadowColor = C.orange;
+      ctx.fillStyle   = C.orange;
+      ctx.globalAlpha = 0.9 * pulse;
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, clamp(W * 0.008, 3, 7), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Occasional sparks flying right from the tip
+      if (Math.random() < 0.25) {
+        tipSparks.push({
+          x: tipX, y: tipY,
+          vx: Math.random() * 3 + 1,
+          vy: (Math.random() - 0.5) * 2.5,
+          life: 1,
+        });
+      }
+      tipSparks = tipSparks.filter(sp => sp.life > 0);
+      tipSparks.forEach(sp => {
+        sp.x  += sp.vx;
+        sp.y  += sp.vy;
+        sp.vy += 0.15;
+        sp.life -= 0.07;
+        ctx.save();
+        ctx.globalAlpha = sp.life * 0.9;
+        ctx.fillStyle   = C.orange;
+        ctx.shadowBlur  = 4;
+        ctx.shadowColor = C.orange;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // ── Main animate loop ─────────────────────────────────────────
+    function animate() {
+      animId = requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, W, H);
+
+      frame++;
+      const LOOP  = 520;                              // total loop length (frames)
+      const t     = (frame % LOOP) / LOOP;            // 0 → 1 per loop
+      const buildT = clamp(t * 2.2, 0, 1);            // build completes at ~45% of loop
+      const eased  = easeOut(buildT);
+
+      const { padL, padR, yLeft, yRight, thick } = scene;
+      const xL = padL;
+      const xR = W - padR;
+
+      // Tip of platform being built
+      const buildEnd = lerp(xL, xR, clamp(eased * 1.4, 0, 1));
+      const buildEndY = lerp(yLeft, yRight, clamp((buildEnd - xL) / (xR - xL), 0, 1));
+
+      // Draw background baseline
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth   = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, H - 1);
+      ctx.lineTo(W, H - 1);
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw scene layers
+      drawScaffolding(eased);
+      drawPlatform(eased);
+      drawTipGlow(buildEnd, buildEndY, eased);
+      drawWorkers(eased);
+
+      // ── Skater moves from left → right across platform top ────
+      // He appears once the platform is at least 20% built
+      if (eased > 0.18) {
+        // Skater travels along the platform surface
+        // His X goes from padL to buildEnd (following the build frontier)
+        const skaterT  = clamp((t - 0.08) / 0.82, 0, 1);
+        const skaterX  = lerp(xL + W * 0.04, xR - W * 0.04, easeInOut(skaterT));
+        // Skater X must not go past the build end
+        const safeX    = Math.min(skaterX, buildEnd - W * 0.03);
+        const surfaceT = clamp((safeX - xL) / (xR - xL), 0, 1);
+        const surfaceY = lerp(yLeft, yRight, surfaceT);
+
+        drawSkater(safeX, surfaceY);
+      }
+
+      // Loop reset
+      if (frame >= LOOP * 20) frame = 0; // prevent overflow after long run
+    }
+
+    window.addEventListener('resize', () => { resize(); });
+    resize();
+    animate();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+# fastapi==0.115.0
+# uvicorn[standard]==0.30.6
+# motor==3.5.1
+# pymongo==4.8.0
+# pydantic==2.8.2
+# pydantic-settings==2.4.0
+# python-dotenv==1.0.1
+# boto3==1.35.0
+# httpx==0.27.2
+# python-multipart==0.0.9
+# passlib[bcrypt]==1.7.4
+# python-jose[cryptography]==3.3.0
+# email-validator==2.2.0
+
+# Scale Conference Backend — Python Dependencies
+# Compatible with Python 3.8, 3.9, 3.10, 3.11, 3.12
+# Install with: pip install -r requirements.txt
+
+fastapi>=0.100.0,<0.116.0
+uvicorn[standard]>=0.20.0,<0.32.0
+motor>=3.1.0,<4.0.0
+pymongo>=4.3.0,<5.0.0
+pydantic>=2.0.0,<3.0.0
+pydantic-settings>=2.0.0,<3.0.0
+python-dotenv>=1.0.0
+httpx>=0.23.0,<0.28.0
+python-multipart>=0.0.6
+passlib[bcrypt]>=1.7.4
+python-jose[cryptography]>=3.3.0
+email-validator>=2.0.0
