@@ -205,7 +205,7 @@ if (scoreForm) {
 }
 
 // ─── API Base ────────────────────────────
-const API_BASE = 'http://localhost:8000'; // change to production URL on deploy
+const API_BASE = 'https://scale2-uyhl.onrender.com'; // change to production URL on deploy
 
 // ─── Results ────────────────────────────
 function showResults() {
