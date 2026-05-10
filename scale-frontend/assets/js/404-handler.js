@@ -16,8 +16,6 @@
   // ── Known valid pages in scale-frontend/ ──────────────────
   const VALID_PAGES = [
     '/',
-    '/index.html',
-    '/register.html',
     '/success.html',
     '/admin.html',
     '/resources.html',
