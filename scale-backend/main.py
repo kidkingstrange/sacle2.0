@@ -74,13 +74,13 @@ All `/admin/*` endpoints are protected with HTTP Basic Auth.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        settings.frontend_url,
-        "http://localhost:3000",   # local dev
-        "http://127.0.0.1:5500",  # VS Code Live Server
+        "http://localhost:3000",
         "http://localhost:5500",
+        "http://127.0.0.1:5500",
+        "https://scaleconference.onrender.com",
     ],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
