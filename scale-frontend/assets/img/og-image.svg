@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g1" cx="10%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#7b2fff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0d0014" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="90%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0d0014" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7b2fff"/>
+      <stop offset="100%" stop-color="#ff6b1a"/>
+    </linearGradient>
+    <linearGradient id="ctaBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b1a"/>
+      <stop offset="100%" stop-color="#ff8c42"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0d0014"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Left accent line -->
+  <rect x="0" y="0" width="5" height="630" rx="2" fill="url(#accentLine)"/>
+
+  <!-- TOP: Logo -->
+  <text x="72" y="95" font-family="Georgia, serif" font-size="28" font-weight="900" fill="white">ScaleConference</text>
+  <text x="340" y="95" font-family="Georgia, serif" font-size="28" font-weight="900" fill="#ff6b1a">.</text>
+
+  <!-- TOP: Pill badge -->
+  <rect x="990" y="60" width="148" height="36" rx="18" fill="rgba(255,107,26,0.15)" stroke="rgba(255,107,26,0.4)" stroke-width="1"/>
+  <text x="1064" y="83" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ff6b1a" text-anchor="middle" letter-spacing="2">🔥 LIMITED SEATS</text>
+
+  <!-- MIDDLE: Eyebrow -->
+  <text x="72" y="210" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,0.4)" letter-spacing="3">NIGERIA'S PREMIER BUSINESS CONFERENCE</text>
+
+  <!-- MIDDLE: Main headline -->
+  <text x="72" y="300" font-family="Georgia, serif" font-size="80" font-weight="900" fill="white">Scale Your</text>
+  <text x="72" y="390" font-family="Georgia, serif" font-size="80" font-weight="900" fill="white">Business in </text>
+  <text x="598" y="390" font-family="Georgia, serif" font-size="80" font-weight="900" fill="#ff6b1a">2026.</text>
+
+  <!-- MIDDLE: Tagline -->
+  <text x="72" y="440" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="rgba(255,255,255,0.5)">One day. Proven frameworks. Nigeria's most ambitious entrepreneurs.</text>
+  <text x="72" y="468" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="rgba(255,255,255,0.5)">Take the free diagnostic and claim your seat.</text>
+
+  <!-- BOTTOM: Event details -->
+  <!-- Date -->
+  <text x="72" y="548" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="rgba(255,255,255,0.35)" letter-spacing="2">DATE</text>
+  <text x="72" y="572" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="white">July 17, 2026</text>
+
+  <!-- Venue -->
+  <text x="232" y="548" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="rgba(255,255,255,0.35)" letter-spacing="2">VENUE</text>
+  <text x="232" y="572" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="white">ICC, UI, Ibadan</text>
+
+  <!-- From -->
+  <text x="432" y="548" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="rgba(255,255,255,0.35)" letter-spacing="2">FROM</text>
+  <text x="432" y="572" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="white">₦7,500</text>
+
+  <!-- CTA button -->
+  <rect x="870" y="535" width="258" height="52" rx="26" fill="url(#ctaBg)"/>
+  <text x="999" y="566" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">scaleconference.onrender.com</text>
+</svg>

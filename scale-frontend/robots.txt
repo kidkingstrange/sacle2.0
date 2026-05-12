@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /index.html
+Allow: /register.html
+Allow: /resources.html
+
+Disallow: /admin.html
+Disallow: /success.html
+Disallow: /coming-soon.html
+
+Sitemap: https://scaleconference.onrender.com/sitemap.xml
