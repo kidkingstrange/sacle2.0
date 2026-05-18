@@ -1,29 +1,35 @@
 /**
  * 404-handler.js
- * Include this in every HTML page via:
- *   <script src="assets/js/404-handler.js"></script>
- *
- * What it does:
- * 1. Intercepts all internal link clicks — if the target page
- *    doesn't exist or fails to load, redirects to 404.html
- * 2. Handles direct URL visits to non-existent pages
- *    (works with Live Server and local file system)
+ * On a deployed site (Render), the server handles 404s automatically
+ * via render.yaml. This file only adds a safety net for local development.
  */
 
 (function () {
   'use strict';
 
-  // ── Known valid pages in scale-frontend/ ──────────────────
+  // Only run on local file system — not on deployed site
+  const isLocal = (
+    window.location.protocol === 'file:' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1'
+  );
+
+  if (!isLocal) return; // Do nothing on production — Render handles it
+
+  // ── Known valid pages ──────────────────────────────────────
   const VALID_PAGES = [
+    'index.html',
+    'register.html',
+    'success.html',
+    'admin.html',
+    'resources.html',
+    'coming-soon.html',
+    '404.html',
+    '',
     '/',
-    '/success.html',
-    '/admin.html',
-    '/resources.html',
-    '/coming-soon.html',
-    '/404.html',
   ];
 
-  // ── Intercept all <a> link clicks ─────────────────────────
+  // ── Intercept all <a> link clicks (local only) ─────────────
   document.addEventListener('click', function (e) {
     const anchor = e.target.closest('a');
     if (!anchor) return;
@@ -31,7 +37,6 @@
     const href = anchor.getAttribute('href');
     if (!href) return;
 
-    // Ignore: external links, anchors, mailto, tel, javascript
     if (
       href.startsWith('http') ||
       href.startsWith('//') ||
@@ -41,38 +46,21 @@
       href.startsWith('javascript:')
     ) return;
 
-    // Ignore: links that open in new tab
     if (anchor.target === '_blank') return;
 
-    // Normalise path — strip query string and hash for checking
     const cleanHref = href.split('?')[0].split('#')[0];
+    const filename  = cleanHref.split('/').pop() || '';
 
-    // If it's a known valid page, let it through normally
     const isValid = VALID_PAGES.some(p =>
+      filename === p ||
       cleanHref === p ||
-      cleanHref.endsWith(p) ||
-      p.endsWith(cleanHref)
+      cleanHref.endsWith(p)
     );
 
     if (isValid) return;
 
-    // Unknown page — redirect to 404
-    // (Preserve the attempted URL as a query param for the 404 page to display)
     e.preventDefault();
-    const attempted = encodeURIComponent(href);
-    window.location.href = `404.html?from=${attempted}`;
+    window.location.href = '404.html?from=' + encodeURIComponent(href);
   });
-
-  // ── Handle fetch errors globally ──────────────────────────
-  // Catches cases where JS tries to fetch a page that doesn't exist
-  const originalFetch = window.fetch;
-  window.fetch = async function (...args) {
-    try {
-      const response = await originalFetch(...args);
-      return response;
-    } catch (err) {
-      throw err;
-    }
-  };
 
 })();
