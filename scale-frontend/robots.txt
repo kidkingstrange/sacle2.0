@@ -7,4 +7,4 @@ Disallow: /admin.html
 Disallow: /success.html
 Disallow: /coming-soon.html
 
-Sitemap: https://scaleconference.onrender.com/sitemap.xml
+Sitemap: https://thescaleconference.com/sitemap.xml
