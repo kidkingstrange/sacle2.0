@@ -180,51 +180,121 @@
     /* ── Dashboard ── */
     #dashboard-screen { display: none; min-height: 100vh; }
 
-    /* Sidebar */
-    .sidebar {
+    /* ── Floating Nav ── */
+    .floating-nav {
       position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: 240px;
-      background: var(--dark);
-      border-right: 1px solid rgba(255,255,255,0.07);
-      display: flex;
-      flex-direction: column;
-      z-index: 100;
-      transition: transform 0.3s ease;
+      top: 16px;
+      left: 16px;
+      z-index: 200;
+      user-select: none;
     }
 
-    .sidebar-logo {
-      padding: 24px 20px 20px;
+    .floating-nav.dragging { opacity: 0.92; }
+
+    /* Toggle button */
+    .nav-toggle {
+      width: 48px;
+      height: 48px;
+      background: var(--dark);
+      border: none;
+      border-radius: 12px;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-toggle:active { cursor: grabbing; }
+    .nav-toggle:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.45); transform: scale(1.04); }
+
+    .nav-toggle .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .nav-toggle .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    /* Animate hamburger → X when open */
+    .floating-nav.open .hamburger span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .floating-nav.open .hamburger span:nth-child(2) {
+      opacity: 0; transform: scaleX(0);
+    }
+    .floating-nav.open .hamburger span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Nav panel */
+    .nav-panel {
+      position: absolute;
+      top: 56px;
+      left: 0;
+      width: 220px;
+      background: var(--dark);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.45);
+      overflow: hidden;
+      transform-origin: top left;
+      transform: scale(0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), opacity 0.18s ease;
+    }
+
+    .floating-nav.open .nav-panel {
+      transform: scale(1);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .nav-panel-header {
+      padding: 16px 16px 12px;
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
 
-    .sidebar-logo .brand {
+    .nav-panel-header .brand {
       font-family: var(--heading);
-      font-size: 1.4rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: #fff;
     }
 
-    .sidebar-logo .brand span { color: var(--orange); }
-    .sidebar-logo .admin-pill {
+    .nav-panel-header .brand span { color: var(--orange); }
+
+    .nav-panel-header .admin-pill {
       display: inline-block;
       background: var(--orange-dim);
       color: var(--orange);
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 50px;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    .sidebar-nav {
-      flex: 1;
-      padding: 16px 12px;
+    .nav-panel-items {
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .nav-item {
@@ -248,8 +318,8 @@
     .nav-item.active { background: var(--orange-dim); color: var(--orange); }
     .nav-item i { font-size: 1rem; width: 18px; text-align: center; }
 
-    .sidebar-footer {
-      padding: 16px 12px;
+    .nav-panel-footer {
+      padding: 8px 8px 10px;
       border-top: 1px solid rgba(255,255,255,0.07);
     }
 
@@ -271,9 +341,9 @@
 
     .btn-logout:hover { background: rgba(220,38,38,0.1); color: #fca5a5; }
 
-    /* Main content */
+    /* Main content — full width now */
     .main-content {
-      margin-left: 240px;
+      margin-left: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -798,35 +868,9 @@
 
     @keyframes shimmer { to { background-position: -200% 0; } }
 
-    /* ── Mobile sidebar toggle ── */
-    .sidebar-toggle {
-      display: none;
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 200;
-      background: var(--dark);
-      border: none;
-      border-radius: 8px;
-      width: 38px; height: 38px;
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-
     /* ── Responsive ── */
     @media (max-width: 1100px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 900px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main-content { margin-left: 0; }
-      .sidebar-toggle { display: flex; }
-      .topbar { padding-left: 60px; }
     }
 
     @media (max-width: 600px) {
@@ -879,39 +923,39 @@
 <!-- ── DASHBOARD SCREEN ── -->
 <div id="dashboard-screen">
 
-  <!-- Mobile sidebar toggle -->
-  <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
-    <i class="bi bi-list"></i>
-  </button>
-
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <div class="brand">ScaleConference<span>.</span></div>
-      <div class="admin-pill">Admin</div>
+  <!-- Floating Draggable Nav -->
+  <div class="floating-nav" id="floating-nav">
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleFloatingNav(event)">
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </button>
+    <div class="nav-panel" id="nav-panel">
+      <div class="nav-panel-header">
+        <div class="brand">ScaleConference<span>.</span></div>
+        <div class="admin-pill">Admin</div>
+      </div>
+      <div class="nav-panel-items">
+        <button class="nav-item active" onclick="showTab('overview')">
+          <i class="bi bi-grid-1x2"></i> Overview
+        </button>
+        <button class="nav-item" onclick="showTab('registrants')">
+          <i class="bi bi-people"></i> Registrants
+        </button>
+        <button class="nav-item" onclick="showTab('leads')">
+          <i class="bi bi-bar-chart-line"></i> Quiz Leads
+        </button>
+        <button class="nav-item" onclick="showTab('resources')">
+          <i class="bi bi-folder2-open"></i> Resources
+        </button>
+      </div>
+      <div class="nav-panel-footer">
+        <button class="btn-logout" onclick="doLogout()">
+          <i class="bi bi-box-arrow-left"></i> Sign Out
+        </button>
+      </div>
     </div>
-
-    <nav class="sidebar-nav">
-      <button class="nav-item active" onclick="showTab('overview')">
-        <i class="bi bi-grid-1x2"></i> Overview
-      </button>
-      <button class="nav-item" onclick="showTab('registrants')">
-        <i class="bi bi-people"></i> Registrants
-      </button>
-      <button class="nav-item" onclick="showTab('leads')">
-        <i class="bi bi-bar-chart-line"></i> Quiz Leads
-      </button>
-      <button class="nav-item" onclick="showTab('resources')">
-        <i class="bi bi-folder2-open"></i> Resources
-      </button>
-    </nav>
-
-    <div class="sidebar-footer">
-      <button class="btn-logout" onclick="doLogout()">
-        <i class="bi bi-box-arrow-left"></i> Sign Out
-      </button>
-    </div>
-  </aside>
+  </div>
 
   <!-- Main -->
   <div class="main-content">
@@ -1318,16 +1362,108 @@
     if (tab === 'registrants') loadRegistrants(1);
     if (tab === 'leads') loadLeads(1);
     if (tab === 'resources') loadResources();
-    closeSidebar();
+    closeFloatingNav();
   }
 
-  // ── Sidebar (mobile) ─────────────────────────────────────────
-  function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
+  // ── Floating Draggable Nav ────────────────────────────────────
+  function toggleFloatingNav(e) {
+    // Only toggle if it wasn't a drag
+    if (wasDragging) { wasDragging = false; return; }
+    document.getElementById('floating-nav').classList.toggle('open');
   }
-  function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
+
+  function closeFloatingNav() {
+    document.getElementById('floating-nav').classList.remove('open');
   }
+
+  // Close panel when clicking outside
+  document.addEventListener('click', function(e) {
+    const nav = document.getElementById('floating-nav');
+    if (nav && !nav.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+
+  // ── Drag logic ───────────────────────────────────────────────
+  let wasDragging = false;
+
+  (function() {
+    const nav    = document.getElementById('floating-nav');
+    const toggle = document.getElementById('nav-toggle');
+    let isDragging = false, startX, startY, startLeft, startTop, dragMoved;
+
+    // Restore saved position
+    const saved = localStorage.getItem('floatnav-pos');
+    if (saved) {
+      try {
+        const { left, top } = JSON.parse(saved);
+        nav.style.left = left + 'px';
+        nav.style.top  = top  + 'px';
+      } catch(e) {}
+    }
+
+    toggle.addEventListener('mousedown', onMouseDown);
+    toggle.addEventListener('touchstart', onTouchStart, { passive: false });
+
+    function onMouseDown(e) {
+      startDrag(e.clientX, e.clientY);
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+    }
+
+    function onTouchStart(e) {
+      e.preventDefault();
+      const t = e.touches[0];
+      startDrag(t.clientX, t.clientY);
+      document.addEventListener('touchmove', onTouchMove, { passive: false });
+      document.addEventListener('touchend', onTouchEnd);
+    }
+
+    function startDrag(cx, cy) {
+      isDragging = true;
+      dragMoved  = false;
+      const rect = nav.getBoundingClientRect();
+      startX    = cx;
+      startY    = cy;
+      startLeft = rect.left;
+      startTop  = rect.top;
+      nav.classList.add('dragging');
+    }
+
+    function onMouseMove(e) { moveDrag(e.clientX, e.clientY); }
+    function onTouchMove(e) {
+      e.preventDefault();
+      const t = e.touches[0];
+      moveDrag(t.clientX, t.clientY);
+    }
+
+    function moveDrag(cx, cy) {
+      if (!isDragging) return;
+      const dx = cx - startX;
+      const dy = cy - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+      const newLeft = Math.max(0, Math.min(startLeft + dx, window.innerWidth  - nav.offsetWidth));
+      const newTop  = Math.max(0, Math.min(startTop  + dy, window.innerHeight - nav.offsetHeight));
+      nav.style.left = newLeft + 'px';
+      nav.style.top  = newTop  + 'px';
+    }
+
+    function onMouseUp()  { stopDrag(); document.removeEventListener('mousemove', onMouseMove); document.removeEventListener('mouseup', onMouseUp); }
+    function onTouchEnd() { stopDrag(); document.removeEventListener('touchmove', onTouchMove); document.removeEventListener('touchend', onTouchEnd); }
+
+    function stopDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      nav.classList.remove('dragging');
+      if (dragMoved) {
+        wasDragging = true;
+        localStorage.setItem('floatnav-pos', JSON.stringify({
+          left: nav.getBoundingClientRect().left,
+          top:  nav.getBoundingClientRect().top
+        }));
+      }
+    }
+  })();
 
   // ── Refresh ──────────────────────────────────────────────────
   async function refreshData() {
