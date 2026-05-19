@@ -281,14 +281,29 @@
    * Works with both the original .faq-item h3 pattern and .faq-toggle
    */
   document.querySelectorAll('.faq-item h3').forEach(function(faqHeader) {
-    faqHeader.addEventListener('click', function() {
+    // Disable pointer events on children so taps always hit h3
+    faqHeader.style.cursor = 'pointer';
+    Array.from(faqHeader.children).forEach(function(child) {
+      child.style.pointerEvents = 'none';
+      child.style.userSelect = 'none';
+    });
+
+    function toggleFaq(e) {
+      e.preventDefault();
+      e.stopPropagation();
       var item = faqHeader.closest('.faq-item');
       if (!item) return;
+      var isOpen = item.classList.contains('faq-active');
+      // Close all open items
       document.querySelectorAll('.faq-item.faq-active').forEach(function(open) {
-        if (open !== item) open.classList.remove('faq-active');
+        open.classList.remove('faq-active');
       });
-      item.classList.toggle('faq-active');
-    });
+      // Open this one if it was closed
+      if (!isOpen) item.classList.add('faq-active');
+    }
+
+    faqHeader.addEventListener('click', toggleFaq);
+    faqHeader.addEventListener('touchend', toggleFaq, { passive: false });
   });
 
   /**
