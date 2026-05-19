@@ -270,15 +270,24 @@
   /**
    * PureCounter init
    */
-  new PureCounter();
+  window.addEventListener('load', function () {
+    if (typeof PureCounter !== 'undefined') {
+      new PureCounter();
+    }
+  });
 
   /**
    * FAQ accordion toggle
    * Works with both the original .faq-item h3 pattern and .faq-toggle
    */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
+  document.querySelectorAll('.faq-item h3').forEach(function(faqHeader) {
+    faqHeader.addEventListener('click', function() {
+      var item = faqHeader.closest('.faq-item');
+      if (!item) return;
+      document.querySelectorAll('.faq-item.faq-active').forEach(function(open) {
+        if (open !== item) open.classList.remove('faq-active');
+      });
+      item.classList.toggle('faq-active');
     });
   });
 
@@ -520,35 +529,8 @@
     io.observe(wrapper);
   }
 
-  /* ── 6. FAQ ITEMS — SMOOTH OPEN ANIMATION ───────────────────── */
-  function smoothFaq() {
-    document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const item    = trigger.closest('.faq-item');
-        const content = item.querySelector('.faq-content');
-        if (!content) return;
-        if (item.classList.contains('faq-active')) {
-          // Collapse
-          content.style.maxHeight = content.scrollHeight + 'px';
-          requestAnimationFrame(() => {
-            content.style.transition = 'max-height 0.35s ease, opacity 0.3s ease';
-            content.style.maxHeight  = '0';
-            content.style.opacity    = '0';
-          });
-        } else {
-          // Expand
-          content.style.maxHeight  = '0';
-          content.style.opacity    = '0';
-          content.style.overflow   = 'hidden';
-          requestAnimationFrame(() => {
-            content.style.transition = 'max-height 0.4s ease, opacity 0.35s ease';
-            content.style.maxHeight  = content.scrollHeight + 'px';
-            content.style.opacity    = '1';
-          });
-        }
-      });
-    });
-  }
+  /* ── 6. FAQ — handled in main IIFE above ── */
+  function smoothFaq() { /* no-op */ }
 
   /* ── 7. CTA TIER CARDS — ANIMATED HIGHLIGHT CYCLE ──────────── */
   function animateTiers() {

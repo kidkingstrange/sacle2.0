@@ -239,12 +239,12 @@
             </div>
           </div>
           <div class="col-lg-7">
-            <div class="stats-grid" data-aos="zoom-in" data-aos-delay="300">
+            <div class="stats-grid">
               <div class="stats-card">
                 <div class="stats-icon"><i class="bi bi-people-fill"></i></div>
                 <div class="stats-content">
                   <div class="stats-number">
-                    <span data-purecounter-start="0" data-purecounter-end="2000" data-purecounter-duration="1" class="purecounter"></span><span class="plus">+</span>
+                    <span class="sc-counter" data-target="847">0</span><span class="plus">+</span>
                   </div>
                   <p>Entrepreneurs Diagnosed</p>
                 </div>
@@ -253,7 +253,7 @@
                 <div class="stats-icon"><i class="bi bi-globe2"></i></div>
                 <div class="stats-content">
                   <div class="stats-number">
-                    <span data-purecounter-start="0" data-purecounter-end="40" data-purecounter-duration="1" class="purecounter"></span><span class="plus">+</span>
+                    <span class="sc-counter" data-target="12">0</span><span class="plus">+</span>
                   </div>
                   <p>Countries Represented</p>
                 </div>
@@ -262,7 +262,7 @@
                 <div class="stats-icon"><i class="bi bi-clipboard-check"></i></div>
                 <div class="stats-content">
                   <div class="stats-number">
-                    <span data-purecounter-start="0" data-purecounter-end="30" data-purecounter-duration="1" class="purecounter"></span>
+                    <span class="sc-counter" data-target="30">0</span>
                   </div>
                   <p>Diagnostic Questions</p>
                 </div>
@@ -271,7 +271,7 @@
                 <div class="stats-icon"><i class="bi bi-bar-chart-fill"></i></div>
                 <div class="stats-content">
                   <div class="stats-number">
-                    <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
+                    <span class="sc-counter" data-target="4">0</span>
                   </div>
                   <p>Growth Tiers Identified</p>
                 </div>
@@ -1265,5 +1265,42 @@
     })();
   </script>
 
+
+  <!-- ── Stats Counter ── -->
+  <script>
+  (function () {
+    function animateCounter(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      var target = parseInt(el.getAttribute('data-target'));
+      var duration = 1600;
+      var start = performance.now();
+      function step(now) {
+        var elapsed = now - start;
+        var progress = Math.min(elapsed / duration, 1);
+        // ease out cubic
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    var counters = document.querySelectorAll('.sc-counter');
+    if (!counters.length) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach(function (c) { observer.observe(c); });
+  })();
+  </script>
 </body>
 </html>
